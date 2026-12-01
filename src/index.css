@@ -1,0 +1,12 @@
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global base styles */
+@layer base {
+  body {
+    @apply bg-surface-50 text-surface-800 font-sans antialiased;
+    @apply dark:bg-surface-950 dark:text-surface-100;
+  }
+}
