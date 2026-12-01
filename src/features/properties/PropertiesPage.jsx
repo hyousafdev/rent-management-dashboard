@@ -6,6 +6,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import DataTable from '../../components/common/DataTable';
 import Modal from '../../components/common/Modal';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
+import PageHeader from '../../components/common/PageHeader';
 import { SearchInput, FilterSelect, TableToolbar } from '../../components/common/TableControls';
 import PropertyForm from './PropertyForm';
 import { useDataTable } from '../../hooks/useDataTable';
@@ -107,7 +108,7 @@ export default function PropertiesPage() {
         label: 'Rent / Month',
         sortable: true,
         width: '150px',
-        render: (r) => <span className="font-data font-semibold">{formatRs(r.rent)}</span>,
+        render: (r) => <span className="font-data whitespace-nowrap font-semibold">{formatRs(r.rent)}</span>,
       },
       {
         key: 'status',
@@ -125,7 +126,7 @@ export default function PropertiesPage() {
         label: 'Added',
         sortable: true,
         width: '130px',
-        render: (r) => <span className="text-xs text-surface-400">{formatDate(r.addedAt)}</span>,
+        render: (r) => <span className="whitespace-nowrap text-xs text-surface-400">{formatDate(r.addedAt)}</span>,
       },
       {
         key: '_actions',
@@ -156,15 +157,16 @@ export default function PropertiesPage() {
 
   return (
     <div className="page-wrapper">
-      <div className="page-header">
-        <div>
-          <h2 className="page-title">Properties</h2>
-          <p className="page-subtitle">{properties.length} properties in your portfolio</p>
-        </div>
-        <button onClick={openAdd} className="btn-primary">
-          <Plus size={16} /> Add Property
-        </button>
-      </div>
+      {/* Sticky header: scroll karne par bhi "Add Property" nazar aata rahe */}
+      <PageHeader
+        title="Properties"
+        subtitle={`${properties.length} properties in your portfolio`}
+        action={
+          <button onClick={openAdd} className="btn-primary">
+            <Plus size={16} /> Add Property
+          </button>
+        }
+      />
 
       {/* Type ke hisaab se chips */}
       <div className="mb-5 flex flex-wrap gap-3">

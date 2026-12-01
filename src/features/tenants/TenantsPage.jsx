@@ -6,6 +6,7 @@ import { Plus, Pencil, Trash2 } from 'lucide-react';
 import DataTable from '../../components/common/DataTable';
 import Modal from '../../components/common/Modal';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
+import PageHeader from '../../components/common/PageHeader';
 import { SearchInput, FilterSelect, TableToolbar } from '../../components/common/TableControls';
 import TenantForm from './TenantForm';
 import { useDataTable } from '../../hooks/useDataTable';
@@ -106,7 +107,8 @@ export default function TenantsPage() {
         label: 'Tenant',
         sortable: true,
         render: (r) => (
-          <div>
+          // whitespace-nowrap: naam aur CNIC beech mein se na tootein
+          <div className="whitespace-nowrap">
             <p className="font-medium text-surface-800 dark:text-surface-100">{r.name}</p>
             <p className="font-data text-xs text-surface-400">{r.cnic}</p>
           </div>
@@ -115,7 +117,7 @@ export default function TenantsPage() {
       {
         key: 'phone',
         label: 'Phone',
-        render: (r) => <span className="font-data text-sm">{r.phone}</span>,
+        render: (r) => <span className="font-data whitespace-nowrap text-sm">{r.phone}</span>,
       },
       {
         key: 'propertyId',
@@ -134,21 +136,25 @@ export default function TenantsPage() {
         label: 'Rent / Month',
         sortable: true,
         width: '150px',
-        render: (r) => <span className="font-data font-semibold">{formatRs(r.rentAmount)}</span>,
+        render: (r) => <span className="font-data whitespace-nowrap font-semibold">{formatRs(r.rentAmount)}</span>,
       },
       {
         key: 'advance',
         label: 'Advance',
         sortable: true,
         width: '140px',
-        render: (r) => <span className="font-data text-surface-500 dark:text-surface-400">{formatRs(r.advance)}</span>,
+        render: (r) => (
+          <span className="font-data whitespace-nowrap text-surface-500 dark:text-surface-400">
+            {formatRs(r.advance)}
+          </span>
+        ),
       },
       {
         key: 'addedAt',
         label: 'Date Added',
         sortable: true,
         width: '130px',
-        render: (r) => <span className="text-xs text-surface-400">{formatDate(r.addedAt)}</span>,
+        render: (r) => <span className="whitespace-nowrap text-xs text-surface-400">{formatDate(r.addedAt)}</span>,
       },
       {
         key: '_actions',
@@ -175,15 +181,16 @@ export default function TenantsPage() {
 
   return (
     <div className="page-wrapper">
-      <div className="page-header">
-        <div>
-          <h2 className="page-title">Tenants</h2>
-          <p className="page-subtitle">{tenants.length} tenants registered</p>
-        </div>
-        <button onClick={openAdd} className="btn-primary">
-          <Plus size={16} /> Add Tenant
-        </button>
-      </div>
+      {/* Sticky header: scroll karne par bhi "Add Tenant" nazar aata rahe */}
+      <PageHeader
+        title="Tenants"
+        subtitle={`${tenants.length} tenants registered`}
+        action={
+          <button onClick={openAdd} className="btn-primary">
+            <Plus size={16} /> Add Tenant
+          </button>
+        }
+      />
 
       {/* Summary chips */}
       <div className="mb-5 flex flex-wrap gap-3">
