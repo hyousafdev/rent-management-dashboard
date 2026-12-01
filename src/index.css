@@ -1,12 +1,168 @@
-/* Tailwind layers */
+/* ─── Tailwind layers ─── */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Global base styles */
+/* ─── Base styles ─── */
 @layer base {
+  :root {
+    --sidebar-width: 260px;
+    --navbar-height: 64px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-surface-50 text-surface-800 font-sans antialiased;
     @apply dark:bg-surface-950 dark:text-surface-100;
+  }
+
+  /* Slim scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-300 dark:bg-surface-600 rounded-full;
+  }
+
+  /* Keyboard focus ring */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-surface-900;
+  }
+}
+
+/* ─── Reusable component classes ─── */
+@layer components {
+  /* Card */
+  .card {
+    @apply bg-white dark:bg-surface-800 rounded-2xl shadow-card border border-surface-100 dark:border-surface-700;
+    @apply transition-all duration-200;
+  }
+  .card-hover:hover {
+    @apply shadow-card-hover -translate-y-0.5;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm;
+    @apply transition-all duration-200 cursor-pointer active:scale-95;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm;
+  }
+  .btn-secondary {
+    @apply btn bg-surface-100 dark:bg-surface-700 text-surface-700 dark:text-surface-200;
+    @apply hover:bg-surface-200 dark:hover:bg-surface-600;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-600;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-lg;
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center p-2 rounded-xl cursor-pointer;
+    @apply text-surface-500 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-700;
+    @apply transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed;
+  }
+
+  /* Form */
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-xl text-sm;
+    @apply border border-surface-200 dark:border-surface-600;
+    @apply bg-white dark:bg-surface-800 text-surface-800 dark:text-surface-100;
+    @apply placeholder:text-surface-400 dark:placeholder:text-surface-500;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent;
+    @apply transition-shadow duration-200;
+  }
+  .label {
+    @apply block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap;
+  }
+  .badge-success {
+    @apply badge bg-success-light text-success-dark dark:bg-emerald-900/40 dark:text-emerald-400;
+  }
+  .badge-danger {
+    @apply badge bg-danger-light text-danger-dark dark:bg-red-900/40 dark:text-red-400;
+  }
+  .badge-warning {
+    @apply badge bg-warning-light text-warning-dark dark:bg-amber-900/40 dark:text-amber-400;
+  }
+  .badge-info {
+    @apply badge bg-info-light text-info-dark dark:bg-blue-900/40 dark:text-blue-400;
+  }
+  .badge-neutral {
+    @apply badge bg-surface-100 text-surface-600 dark:bg-surface-700 dark:text-surface-300;
+  }
+
+  /* Table */
+  .table-wrapper {
+    @apply w-full overflow-x-auto;
+  }
+  .table {
+    @apply w-full min-w-[640px] text-sm;
+  }
+  .th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider whitespace-nowrap select-none;
+    @apply text-surface-500 dark:text-surface-400 bg-surface-50 dark:bg-surface-900/50;
+  }
+  .th-sortable {
+    @apply th cursor-pointer hover:text-surface-800 dark:hover:text-surface-100 transition-colors;
+  }
+  .td {
+    @apply px-4 py-3.5 text-surface-700 dark:text-surface-200;
+    @apply border-t border-surface-100 dark:border-surface-700/60;
+  }
+  .tr-hover:hover {
+    @apply bg-surface-50 dark:bg-surface-800/80;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-surface-200 dark:bg-surface-700 rounded-lg;
+  }
+
+  /* Gradient icon backgrounds (StatCard) */
+  .accent-blue {
+    @apply bg-gradient-to-br from-brand-500 to-brand-700;
+  }
+  .accent-green {
+    @apply bg-gradient-to-br from-emerald-400 to-emerald-600;
+  }
+  .accent-orange {
+    @apply bg-gradient-to-br from-amber-400 to-orange-500;
+  }
+  .accent-red {
+    @apply bg-gradient-to-br from-rose-400 to-red-600;
+  }
+
+  /* Page layout */
+  .page-wrapper {
+    @apply p-4 md:p-6 lg:p-8 animate-fade-in;
+  }
+  .page-header {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-surface-900 dark:text-white tracking-tight;
+  }
+  .page-subtitle {
+    @apply text-sm text-surface-500 dark:text-surface-400 mt-0.5;
+  }
+}
+
+/* ─── Utilities ─── */
+@layer utilities {
+  /* Numbers ke liye monospace + equal width digits */
+  .font-data {
+    @apply font-mono tabular-nums;
   }
 }
