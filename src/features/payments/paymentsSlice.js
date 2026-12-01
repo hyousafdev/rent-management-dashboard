@@ -47,3 +47,38 @@ export const selectPaymentSummary = createSelector([selectAllPayments], (items) 
     unpaidAmount: unpaid.reduce((sum, p) => sum + p.amount, 0),
   };
 });
+
+// Mahine ke hisaab se: expected (kitna wasool hona tha) aur collected (kitna hua)
+// Dashboard ke line chart aur bar chart dono isi se chalte hain.
+// Natija: [{ key: '2026-06', shortLabel: 'Jun', expected, collected, paidCount, unpaidCount }, ...]
+export const selectMonthlyCollection = createSelector([selectAllPayments], (items) => {
+  const months = {};
+
+  items.forEach((p) => {
+    if (!months[p.monthKey]) {
+      months[p.monthKey] = {
+        key: p.monthKey,
+        label: p.month,
+        shortLabel: p.month.split(' ')[0], // "Jun 2026" -> "Jun"
+        expected: 0,
+        collected: 0,
+        paidCount: 0,
+        unpaidCount: 0,
+      };
+    }
+
+    const month = months[p.monthKey];
+    month.expected += p.amount;
+
+    if (p.status === 'unpaid') {
+      month.unpaidCount += 1;
+    } else {
+      // paid aur late dono wasool ho chuki hain
+      month.collected += p.amount;
+      month.paidCount += 1;
+    }
+  });
+
+  // Purane mahine pehle
+  return Object.values(months).sort((a, b) => a.key.localeCompare(b.key));
+});
