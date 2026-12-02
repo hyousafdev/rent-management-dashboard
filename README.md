@@ -95,8 +95,9 @@ src/
 
 ## Notes
 
-- All data is mock data stored in Redux, so changes reset when the page is refreshed. Only the theme choice is saved (localStorage).
-- Possible next steps: persist data in localStorage, connect a real backend, add authentication.
+- All data is mock data managed by Redux. Changes (add, edit, delete, mark paid) are saved in the browser's localStorage, so they survive a page refresh. Use **Reset demo data** in the sidebar to go back to the original data.
+- Data is stored per browser, so every visitor of the live demo has their own copy.
+- Possible next steps: connect a real backend, add authentication.
 
 ## Author
 

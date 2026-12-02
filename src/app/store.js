@@ -5,6 +5,7 @@ import propertiesReducer from '../features/properties/propertiesSlice';
 import paymentsReducer from '../features/payments/paymentsSlice';
 import expensesReducer from '../features/expenses/expensesSlice';
 import uiReducer from '../features/ui/uiSlice';
+import { DATA_KEYS, loadSavedState, saveState } from './storage';
 
 export const store = configureStore({
   reducer: {
@@ -14,6 +15,23 @@ export const store = configureStore({
     expenses: expensesReducer,
     ui: uiReducer,
   },
+  // Saved data ho to usse shuru karo. undefined ho to slices apne mock data se shuru hongi.
+  preloadedState: loadSavedState(),
+});
+
+// ── Data persistence ──
+// Jab bhi koi data slice badle (add / edit / delete / mark paid), poora data localStorage mein save.
+// Immer sirf badli hui slice ka reference naya banata hai, is liye reference compare karna kaafi hai.
+let lastItems = DATA_KEYS.map((key) => store.getState()[key].items);
+
+store.subscribe(() => {
+  const state = store.getState();
+  const nextItems = DATA_KEYS.map((key) => state[key].items);
+
+  if (nextItems.some((items, index) => items !== lastItems[index])) {
+    lastItems = nextItems;
+    saveState(state);
+  }
 });
 
 // ── Theme sync ──

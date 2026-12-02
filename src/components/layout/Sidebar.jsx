@@ -1,18 +1,29 @@
 // ─── Sidebar ──────────────────────────────────────────────────────────────────
 // Desktop (lg+): hamesha nazar aata hai.
 // Mobile: hamburger se slide-in drawer, backdrop ya Escape se band.
-import { memo, useCallback, useEffect } from 'react';
+// Neeche "Reset demo data" button: saved data hata kar original mock data wapas.
+import { memo, useCallback, useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { X, Zap } from 'lucide-react';
+import { RotateCcw, X, Zap } from 'lucide-react';
 import { NAV_ITEMS } from '../../app/navigation';
+import { clearSavedState } from '../../app/storage';
 import { selectSidebarOpen, setSidebarOpen } from '../../features/ui/uiSlice';
+import ConfirmDialog from '../common/ConfirmDialog';
 
 function Sidebar() {
   const dispatch = useDispatch();
   const open = useSelector(selectSidebarOpen);
+  const [resetOpen, setResetOpen] = useState(false);
 
   const close = useCallback(() => dispatch(setSidebarOpen(false)), [dispatch]);
+  const closeReset = useCallback(() => setResetOpen(false), []);
+
+  // Saved data saaf karo aur page reload: app wapas mock data se shuru hogi
+  const handleReset = useCallback(() => {
+    clearSavedState();
+    window.location.reload();
+  }, []);
 
   // Escape dabane par drawer band
   useEffect(() => {
@@ -89,8 +100,22 @@ function Sidebar() {
             <p className="text-xs font-semibold text-brand-700 dark:text-brand-300">RentFlow v1.0</p>
             <p className="mt-0.5 text-[10px] text-brand-500/80 dark:text-brand-400/70">Property Management Suite</p>
           </div>
+
+          <button onClick={() => setResetOpen(true)} className="btn-secondary btn-sm mt-3 w-full">
+            <RotateCcw size={13} /> Reset demo data
+          </button>
         </div>
       </aside>
+
+      {/* aside ke BAHAR: transform wale element ke andar fixed modal sahi jagah nahi dikhta */}
+      <ConfirmDialog
+        isOpen={resetOpen}
+        onClose={closeReset}
+        onConfirm={handleReset}
+        title="Reset demo data"
+        message="Tenants, properties, payments aur expenses original demo data par wapas aa jayenge. Aap ke add ya edit kiye hue saare records hat jayenge."
+        confirmLabel="Reset"
+      />
     </>
   );
 }
